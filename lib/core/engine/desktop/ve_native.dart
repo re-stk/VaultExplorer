@@ -891,15 +891,21 @@ class VeNative {
   late final int Function(Pointer<VeEvent>) _poll;
 
   /// Where the engine library is looked for, in order: $VE_ENGINE_LIBRARY, next to the executable
-  /// (the bundle layout the Flutter Linux/Windows build produces), then the system loader path.
+  /// (the bundle layout the Flutter Linux/Windows/macOS build produces), then the system loader path.
   static List<String> candidatePaths() {
-    final name = Platform.isWindows ? 'vaultexplorer_engine.dll' : 'libvaultexplorer_engine.so';
+    final name = Platform.isWindows
+        ? 'vaultexplorer_engine.dll'
+        : Platform.isMacOS
+            ? 'libvaultexplorer_engine.dylib'
+            : 'libvaultexplorer_engine.so';
     final exeDir = File(Platform.resolvedExecutable).parent.path;
     final sep = Platform.pathSeparator;
     return [
       if (Platform.environment['VE_ENGINE_LIBRARY'] case final String env when env.isNotEmpty) env,
       '$exeDir$sep$name',
       '$exeDir${sep}lib$sep$name',
+      if (Platform.isMacOS) '$exeDir$sep..${sep}Frameworks$sep$name',
+      if (Platform.isMacOS) '$exeDir$sep..${sep}Resources$sep$name',
       name,
     ];
   }

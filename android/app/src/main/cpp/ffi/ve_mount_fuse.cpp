@@ -778,6 +778,9 @@ void ve_internal_unmount_volume(int32_t vol) {
 extern "C" VE_API int32_t ve_mount_supported(char* reason_buf, size_t reason_cap) {
 #if defined(_WIN32)
     copyOut("this build has no WinFsp support (WinFsp headers were missing at build time)", reason_buf, reason_cap);
+#elif defined(__APPLE__)
+    copyOut("OS mounts are not available on macOS in this build (the FUSE mount code is Linux-specific)",
+            reason_buf, reason_cap);
 #else
     copyOut("this engine was built without FUSE support: install the libfuse3 development package "
             "(Debian/Ubuntu/KDE neon: libfuse3-dev; Fedora/openSUSE: fuse3-devel; Arch: fuse3) and rebuild the "

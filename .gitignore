@@ -30,6 +30,9 @@ Thumbs.db
 .flutter-plugins
 .pub-cache/
 .pub/
+# Local Flutter XDG dirs (used when running the vendored SDK without touching $HOME)
+.xdg-*/
+.home/
 /build/
 /coverage/
 **/flutter/ephemeral/
