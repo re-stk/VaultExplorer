@@ -19,7 +19,7 @@ concurrency:
 jobs:
   flutter_analyze_and_test:
     name: Flutter analyze & test
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -58,7 +58,7 @@ jobs:
 
   kotlin_unit_tests:
     name: Kotlin unit tests
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -99,7 +99,7 @@ jobs:
 
   native_host_tests:
     name: Native host-side tests (no NDK)
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -116,7 +116,7 @@ jobs:
 
   native_ext_backend_tests:
     name: Native ext backend tests (real ext2/3/4 images, e2fsck)
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -129,7 +129,7 @@ jobs:
 
   native_ntfs_backend_tests:
     name: Native NTFS backend tests (pinned ntfs-3g, app's own mkntfs)
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -146,7 +146,7 @@ jobs:
   # Windows engine is cross-compiled by desktop_engine_windows_cross below on every change.
   desktop_engine_linux:
     name: Desktop engine (Linux) - build, smoke test, mounts, app build
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 90
     steps:
       - name: Checkout repository with submodules
@@ -231,7 +231,7 @@ jobs:
   # (or Wine): copy the two files from the build output, or use build-release.yml (platforms: desktop).
   desktop_engine_windows_cross:
     name: Desktop engine (Windows, MinGW-w64 cross-build) - compile and link
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 90
     steps:
       - name: Checkout repository
