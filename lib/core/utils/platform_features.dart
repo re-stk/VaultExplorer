@@ -133,8 +133,13 @@ abstract final class PlatformFeatures {
 
   /// Mounting an encrypted disk or partition (BitLocker, VeraCrypt, LUKS) picked from a drive list: on Android
   /// through the USB host API, on desktop by opening the disk straight from the OS (needs root / the disk group on
-  /// Linux, an elevated process on Windows).
-  static bool get driveMount => usbHost || isDesktop;
+  /// Linux, an elevated process on Windows). macOS raw-device enumeration is not implemented yet, so the entry is
+  /// hidden there.
+  static bool get driveMount {
+    // The test override pretends to be Android or desktop; both support mounting a drive.
+    if (debugIsDesktopOverride != null) return true;
+    return usbHost || (isDesktop && !Platform.isMacOS);
+  }
 
   /// "All files access" / legacy storage permission.
   static bool get storagePermission => isAndroid;

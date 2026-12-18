@@ -1,7 +1,7 @@
 // Plugs the desktop engine underneath the existing `MethodChannel` without touching any caller.
 //
 // Every VaultXxxApi class (and a few const global channels) talks to the engine MethodChannel,
-// which sends its messages through `ServicesBinding.instance.defaultBinaryMessenger`. On Linux/Windows this custom binding swaps
+// which sends its messages through `ServicesBinding.instance.defaultBinaryMessenger`. On Linux/Windows/macOS this custom binding swaps
 // in a messenger that answers THAT ONE channel in-process (via [DesktopEngineHost]) and passes
 // every other channel straight through to Flutter's real messenger.
 //
@@ -27,7 +27,7 @@ import 'engine_worker_pool.dart';
 /// Set `VE_DESKTOP_ENGINE=0` to opt out (e.g. to debug the channel layer with a fake).
 bool get isDesktopEngineTarget =>
     !kIsWeb &&
-    (Platform.isLinux || Platform.isWindows) &&
+    (Platform.isLinux || Platform.isWindows || Platform.isMacOS) &&
     Platform.environment['VE_DESKTOP_ENGINE'] != '0';
 
 const StandardMethodCodec _codec = StandardMethodCodec();

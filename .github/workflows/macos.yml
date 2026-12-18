@@ -1,0 +1,58 @@
+name: macOS (arm64)
+
+# Builds the macOS desktop app on Blacksmith's Apple Silicon runners (Xcode preinstalled).
+# The native engine is a separate CMake build; macos/Runner.xcodeproj copies the dylib into
+# the .app bundle in its "Copy Engine Library" build phase.
+on:
+  workflow_dispatch:
+  push:
+    branches: [macos-desktop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  macos:
+    name: macOS (arm64)
+    runs-on: blacksmith-6vcpu-macos-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Ensure CMake and Ninja
+        run: |
+          command -v cmake >/dev/null || brew install cmake
+          command -v ninja >/dev/null || brew install ninja
+
+      - name: Set up Flutter (submodule)
+        run: |
+          git -C .flutter fetch --tags
+          echo "$GITHUB_WORKSPACE/.flutter/bin" >> "$GITHUB_PATH"
+
+      - name: Resolve dependencies
+        run: |
+          flutter config --no-analytics
+          flutter pub get --enforce-lockfile
+
+      - name: Build engine library
+        run: |
+          bash scripts/build_desktop_engine.sh
+          ./build/desktop-engine/ve_smoke_test fat exfat ntfs ext4
+
+      - name: Build macOS app
+        run: flutter build macos --release
+
+      - name: Package
+        run: |
+          cd build/macos/Build/Products/Release
+          ditto -c -k --keepParent vaultexplorer.app "$GITHUB_WORKSPACE/VaultExplorer-macos-arm64.zip"
+
+      - name: Upload macOS app
+        uses: actions/upload-artifact@v7
+        with:
+          name: VaultExplorer-macos-arm64
+          path: VaultExplorer-macos-arm64.zip
+          if-no-files-found: error
+          retention-days: 30
