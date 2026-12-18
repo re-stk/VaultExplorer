@@ -343,6 +343,9 @@ foreach(E2FS_TARGET e2fs_com_err e2fs_uuid e2fs_ext2fs)
         # getuid() & co. (gen_uuid.c, getenv.c) -- declared, not implicitly guessed (an error from GCC 14 on)
         target_compile_options(${E2FS_TARGET} PRIVATE
                 "$<$<COMPILE_LANGUAGE:C>:SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/ffi/compat/ve_win_types.h>")
+    elseif(APPLE)
+        # macOS has no <linux/types.h> and no pread64/pwrite64 (off_t is already 64-bit).
+        list(REMOVE_ITEM E2FS_DEFINITIONS HAVE_LINUX_TYPES_H HAVE_PREAD64 HAVE_PWRITE64)
     endif()
     target_compile_definitions(${E2FS_TARGET} PRIVATE ${E2FS_DEFINITIONS})
 endforeach()
@@ -444,6 +447,9 @@ if(WIN32)
     # MinGW's C runtime has no <sys/sysmacros.h> (major/minor/makedev are defined just below) and no utimensat.
     string(REPLACE "#define HAVE_SYS_SYSMACROS_H 1\n" "" CONFIG_H_CONTENT "${CONFIG_H_CONTENT}")
     string(REPLACE "#define HAVE_UTIMENSAT 1\n" "" CONFIG_H_CONTENT "${CONFIG_H_CONTENT}")
+elseif(APPLE)
+    # macOS has no <sys/sysmacros.h> (major/minor/makedev come from <sys/types.h>).
+    string(REPLACE "#define HAVE_SYS_SYSMACROS_H 1\n" "" CONFIG_H_CONTENT "${CONFIG_H_CONTENT}")
 endif()
 file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/config.h "${CONFIG_H_CONTENT}")
 
@@ -869,6 +875,11 @@ if(VAULTEXPLORER_DESKTOP)
     target_include_directories(vaultexplorer BEFORE PRIVATE
             ${CMAKE_CURRENT_SOURCE_DIR}/ffi/compat)
     target_include_directories(vaultexplorer PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ffi ${VE_ZLIB_INCLUDE_DIRS})
+    if(APPLE)
+        # macOS has no pread64/pwrite64/off64_t (off_t is already 64-bit); provide them for the engine sources.
+        target_compile_options(vaultexplorer PRIVATE
+                "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/ffi/compat/ve_apple_compat.h>")
+    endif()
 else()
     target_include_directories(vaultexplorer PRIVATE ${zxing_cpp_SOURCE_DIR}/core/src)
 endif()
@@ -968,7 +979,7 @@ if(VAULTEXPLORER_DESKTOP)
             message(WARNING "WinFsp headers not found: building WITHOUT OS mounts (install WinFsp with the Developer component, or pass -DVE_WINFSP_INCLUDE_DIR=...)")
         endif()
     endif()
-    if(NOT WIN32)
+    if(NOT WIN32 AND NOT APPLE)
         # OS mounts (ffi/ve_mount_*.cpp). libfuse3 is dlopen()ed at runtime, so the library never links to it
         # and still loads on machines without FUSE; only the *headers* are needed here, for the struct layouts.
         find_path(VE_FUSE3_INCLUDE_DIR fuse3/fuse.h)
@@ -1038,7 +1049,7 @@ if(VAULTEXPLORER_DESKTOP)
     # Mount-layer test. It compiles ffi/ve_mount_fs.cpp into itself (the library keeps its internals
     # hidden) and drives it through the exported ve_* ABI, on every container format and a folder vault.
     # (POSIX-only: it drives real FUSE mounts with fusermount3, cp, sed, ...)
-    if(NOT WIN32)
+    if(NOT WIN32 AND NOT APPLE)
         add_executable(ve_mount_test ffi/test/ve_mount_test.cpp ffi/ve_mount_fs.cpp ffi/ve_mount_places.cpp)
         target_include_directories(ve_mount_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ffi)
         target_link_libraries(ve_mount_test vaultexplorer)
