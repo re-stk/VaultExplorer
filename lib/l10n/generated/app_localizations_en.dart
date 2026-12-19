@@ -12857,6 +12857,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Make decrypted files available in the system file manager while unlocked';
 
   @override
+  String get desktopMountUnavailableMac => 'Not available on macOS';
+
+  @override
   String get desktopDefaultExposeTitle => 'Expose vaults when unlocked';
 
   @override

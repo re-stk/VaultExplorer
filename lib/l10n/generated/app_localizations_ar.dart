@@ -13090,6 +13090,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'إتاحة الملفات المفكوكة التشفير في مدير ملفات النظام أثناء الفتح';
 
   @override
+  String get desktopMountUnavailableMac => 'Not available on macOS';
+
+  @override
   String get desktopDefaultExposeTitle => 'إظهار الخزائن تلقائيًا عند الفتح';
 
   @override

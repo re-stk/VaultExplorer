@@ -12366,6 +12366,9 @@ class AppLocalizationsJa extends AppLocalizations {
       'ロック解除中、復号されたファイルをシステムのファイルマネージャーから利用可能にします';
 
   @override
+  String get desktopMountUnavailableMac => 'Not available on macOS';
+
+  @override
   String get desktopDefaultExposeTitle => 'ロック解除時に自動で公開';
 
   @override

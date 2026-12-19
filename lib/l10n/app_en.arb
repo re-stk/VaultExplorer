@@ -15398,6 +15398,10 @@
   "@desktopExposeVaultSubtitle": {
     "description": "Explains exposing a vault in the desktop operating system file manager"
   },
+  "desktopMountUnavailableMac": "Not available on macOS",
+  "@desktopMountUnavailableMac": {
+    "description": "Tooltip on the disabled Expose as folder toggle on macOS"
+  },
   "desktopDefaultExposeTitle": "Expose vaults when unlocked",
   "@desktopDefaultExposeTitle": {
     "description": "Global desktop settings toggle to expose newly opened or unconfigured vaults by default"

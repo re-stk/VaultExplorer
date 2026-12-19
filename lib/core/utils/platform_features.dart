@@ -141,6 +141,14 @@ abstract final class PlatformFeatures {
     return usbHost || (isDesktop && !Platform.isMacOS);
   }
 
+  /// Exposing an unlocked vault as a real OS folder/drive (FUSE on Linux, WinFsp on Windows).
+  /// macOS OS mounts are not implemented yet.
+  static bool get osMount {
+    final override = debugIsDesktopOverride;
+    if (override != null) return override;
+    return !kIsWeb && (Platform.isLinux || Platform.isWindows);
+  }
+
   /// "All files access" / legacy storage permission.
   static bool get storagePermission => isAndroid;
 

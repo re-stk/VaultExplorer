@@ -13140,6 +13140,9 @@ class AppLocalizationsUk extends AppLocalizations {
       'Надати доступ до розшифрованих файлів у файловому менеджері системи, доки сховище розблоковане';
 
   @override
+  String get desktopMountUnavailableMac => 'Not available on macOS';
+
+  @override
   String get desktopDefaultExposeTitle =>
       'Показувати сховища після розблокування';
 

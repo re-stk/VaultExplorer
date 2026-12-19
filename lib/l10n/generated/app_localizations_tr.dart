@@ -12934,6 +12934,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kilit açıkken şifresi çözülmüş dosyaları sistem dosya yöneticisinde erişilebilir yapar';
 
   @override
+  String get desktopMountUnavailableMac => 'Not available on macOS';
+
+  @override
   String get desktopDefaultExposeTitle => 'Kilit açıldığında kasaları göster';
 
   @override

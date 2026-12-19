@@ -13047,6 +13047,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Entschlüsselte Dateien im Dateimanager des Systems verfügbar machen, solange entsperrt';
 
   @override
+  String get desktopMountUnavailableMac => 'Not available on macOS';
+
+  @override
   String get desktopDefaultExposeTitle =>
       'Tresore beim Entsperren bereitstellen';
 

@@ -13072,6 +13072,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Mostrar los archivos descifrados en el gestor de archivos del sistema mientras esté desbloqueada';
 
   @override
+  String get desktopMountUnavailableMac => 'Not available on macOS';
+
+  @override
   String get desktopDefaultExposeTitle => 'Exponer bóvedas al desbloquear';
 
   @override

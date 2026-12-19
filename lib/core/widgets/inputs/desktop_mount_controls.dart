@@ -159,6 +159,7 @@ class DesktopMountControls extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final isWindows = PlatformFeatures.isWindows;
+    final osMountAvailable = PlatformFeatures.osMount;
     final isWindow = layout == DesktopMountControlsLayout.window;
     final padding = isWindow
         ? const EdgeInsets.symmetric(horizontal: 12)
@@ -172,7 +173,7 @@ class DesktopMountControls extends StatelessWidget {
     final inheritSummary = l10n.mountLocationInheritSummary(
       _globalSummary(context, isWindows),
     );
-    final showLocation = alwaysShowLocationPicker || exposed;
+    final showLocation = (alwaysShowLocationPicker || exposed) && osMountAvailable;
     final currentStatus = status;
 
     final options = <SelectOption<DesktopMountMode>>[
@@ -202,6 +203,28 @@ class DesktopMountControls extends StatelessWidget {
       ),
     ];
 
+    final exposeSwitch = CompactSwitchListTile(
+      contentPadding: padding,
+      secondary: Icon(
+        exposed ? Icons.folder_shared_rounded : Icons.folder_shared_outlined,
+        size: AppIconSize.standard,
+        color: exposed ? cs.primary : cs.onSurfaceVariant,
+      ),
+      title: Text(
+        exposeTitle ??
+            (isWindows
+                ? l10n.desktopExposeVaultWindowsTitle
+                : l10n.desktopExposeVaultLinuxTitle),
+        style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+      ),
+      subtitle: Text(
+        exposeSubtitle ?? l10n.desktopExposeVaultSubtitle,
+        style: textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+      ),
+      value: osMountAvailable && exposed,
+      onChanged: (enabled && osMountAvailable) ? onExposedChanged : null,
+    );
+
     final rows = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -219,27 +242,13 @@ class DesktopMountControls extends StatelessWidget {
               icon: Icons.warning_amber_rounded,
             ),
           ),
-        CompactSwitchListTile(
-          contentPadding: padding,
-          secondary: Icon(
-            exposed ? Icons.folder_shared_rounded : Icons.folder_shared_outlined,
-            size: AppIconSize.standard,
-            color: exposed ? cs.primary : cs.onSurfaceVariant,
+        if (osMountAvailable)
+          exposeSwitch
+        else
+          Tooltip(
+            message: l10n.desktopMountUnavailableMac,
+            child: exposeSwitch,
           ),
-          title: Text(
-            exposeTitle ??
-                (isWindows
-                    ? l10n.desktopExposeVaultWindowsTitle
-                    : l10n.desktopExposeVaultLinuxTitle),
-            style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
-          ),
-          subtitle: Text(
-            exposeSubtitle ?? l10n.desktopExposeVaultSubtitle,
-            style: textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
-          ),
-          value: exposed,
-          onChanged: enabled ? onExposedChanged : null,
-        ),
         AnimatedSize(
           duration: const Duration(milliseconds: 180),
           curve: Curves.easeOutCubic,

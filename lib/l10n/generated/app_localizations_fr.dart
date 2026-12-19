@@ -13145,6 +13145,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Rendre les fichiers déchiffrés accessibles dans le gestionnaire de fichiers tant que le coffre est déverrouillé';
 
   @override
+  String get desktopMountUnavailableMac => 'Not available on macOS';
+
+  @override
   String get desktopDefaultExposeTitle =>
       'Exposer les coffres au déverrouillage';
 

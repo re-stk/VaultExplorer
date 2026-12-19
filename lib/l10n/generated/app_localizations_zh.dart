@@ -12159,6 +12159,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get desktopExposeVaultSubtitle => '在解锁期间让已解密文件可在系统文件管理器中访问';
 
   @override
+  String get desktopMountUnavailableMac => 'Not available on macOS';
+
+  @override
   String get desktopDefaultExposeTitle => '解锁时公开保险库';
 
   @override

@@ -13039,6 +13039,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'Disponibilizar os arquivos descriptografados no gerenciador de arquivos do sistema enquanto desbloqueado';
 
   @override
+  String get desktopMountUnavailableMac => 'Not available on macOS';
+
+  @override
   String get desktopDefaultExposeTitle => 'Expor cofres ao desbloquear';
 
   @override

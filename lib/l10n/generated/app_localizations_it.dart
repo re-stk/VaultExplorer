@@ -13055,6 +13055,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Rendi i file decifrati disponibili nel file manager di sistema mentre è sbloccata';
 
   @override
+  String get desktopMountUnavailableMac => 'Not available on macOS';
+
+  @override
   String get desktopDefaultExposeTitle => 'Esponi casseforti allo sblocco';
 
   @override

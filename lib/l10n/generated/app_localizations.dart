@@ -21679,6 +21679,12 @@ abstract class AppLocalizations {
   /// **'Make decrypted files available in the system file manager while unlocked'**
   String get desktopExposeVaultSubtitle;
 
+  /// Tooltip on the disabled Expose as folder toggle on macOS
+  ///
+  /// In en, this message translates to:
+  /// **'Not available on macOS'**
+  String get desktopMountUnavailableMac;
+
   /// Global desktop settings toggle to expose newly opened or unconfigured vaults by default
   ///
   /// In en, this message translates to:

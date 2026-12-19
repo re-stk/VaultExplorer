@@ -12363,6 +12363,9 @@ class AppLocalizationsKo extends AppLocalizations {
       '잠금 해제된 동안 시스템 파일 관리자에서 복호화된 파일에 접근할 수 있게 합니다';
 
   @override
+  String get desktopMountUnavailableMac => 'Not available on macOS';
+
+  @override
   String get desktopDefaultExposeTitle => '잠금 해제 시 보관함 노출';
 
   @override
