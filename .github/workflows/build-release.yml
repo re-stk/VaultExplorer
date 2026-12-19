@@ -61,7 +61,7 @@ env:
 jobs:
   plan:
     name: Plan
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     outputs:
       android: ${{ steps.plan.outputs.android }}
       desktop: ${{ steps.plan.outputs.desktop }}
@@ -143,7 +143,7 @@ jobs:
     name: Build ${{ inputs.build_type || 'release' }} APK (${{ matrix.flavor }})
     needs: plan
     if: needs.plan.outputs.android == 'true'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     strategy:
       matrix:
         include:
@@ -266,7 +266,7 @@ jobs:
     timeout-minutes: 120
     # Pinned, not ubuntu-latest: the glibc / libmpv this is built against decides which distributions the
     # packages run on, and the .deb's library dependencies are computed from this image.
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     steps:
       - name: Checkout repository with submodules
         uses: actions/checkout@v7
@@ -340,7 +340,7 @@ jobs:
     if: needs.plan.outputs.desktop == 'true'
     timeout-minutes: 120
     # Pinned: windows-latest moved to Visual Studio 2026 in June 2026; Flutter's Windows tooling targets VS 2022.
-    runs-on: windows-2022
+    runs-on: blacksmith-4vcpu-windows-2025
     env:
       # Only WinFsp's C headers are needed (to build the engine's OS-mount support); the user installs WinFsp
       # itself to get mounts at run time. The headers are not vendored in this repository.
@@ -513,7 +513,7 @@ jobs:
       !cancelled() && needs.plan.outputs.publish != '' &&
       (needs.android.result == 'success' ||
       (needs.android.result == 'skipped' && needs.linux.result == 'success' && needs.windows.result == 'success'))
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     permissions:
       contents: write
     steps:
