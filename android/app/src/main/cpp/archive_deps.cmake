@@ -225,8 +225,9 @@ if(WIN32)
 endif()
 FetchContent_MakeAvailable(libarchive_upstream)
 unset(CMAKE_DISABLE_FIND_PACKAGE_OpenSSL)
-if(WIN32)
-    # libarchive's Windows branch does not use the pre-seeded OPENSSL_INCLUDE_DIR; hand it BoringSSL's headers.
+if(WIN32 OR APPLE)
+    # libarchive's Windows branch (and its Darwin branch, which skips OpenSSL entirely) does not use the
+    # pre-seeded OPENSSL_INCLUDE_DIR; hand it BoringSSL's headers.
     target_include_directories(archive_static PRIVATE ${boringssl_SOURCE_DIR}/include)
 endif()
 

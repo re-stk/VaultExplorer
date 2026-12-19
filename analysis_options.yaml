@@ -9,6 +9,7 @@ analyzer:
     - windows/**
     # Vendored fork, patched in place (see packages/re_editor/PATCHES.md); not ours to lint.
     - packages/re_editor/**
+    - macos/**
 
 plugins:
   riverpod_lint: ^3.1.8

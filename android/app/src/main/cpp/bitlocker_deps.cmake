@@ -244,6 +244,9 @@ if(WIN32)
     target_compile_options(dislocker_lib PRIVATE
             "$<$<COMPILE_LANGUAGE:C>:SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/ffi/compat/ve_win_types.h>")
     target_include_directories(dislocker_lib BEFORE PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ffi/compat_win)
+elseif(APPLE)
+    # macOS has no O_LARGEFILE (off_t is already 64-bit).
+    target_compile_definitions(dislocker_lib PRIVATE O_LARGEFILE=0)
 endif()
 
 # Public include path for consumers (bitlocker_backend.cpp)

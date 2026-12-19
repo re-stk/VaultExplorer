@@ -7,7 +7,9 @@
 # (the engine's third-party sources are fetched by CMake FetchContent on first configure; libjpeg-turbo is
 # fetched and built at build time by ExternalProject). Install nasm too: libjpeg-turbo's SIMD code needs it, and
 # without it JPEG thumbnails still work but decode more slowly (CMake warns).
-# Output: <output-dir>/libvaultexplorer_engine.so and <output-dir>/ve_smoke_test.
+# macOS: needs cmake, ninja, a C/C++ toolchain (Xcode command line tools) and network access. FFmpeg and AVIF
+# are disabled (FFmpeg's build script only cross-compiles for Windows).
+# Output: <output-dir>/libvaultexplorer_engine.dylib and <output-dir>/ve_smoke_test.
 # Windows: see docs/desktop-port.md (MSYS2 UCRT64 toolchain; not yet validated).
 # Extra CMake options go in VE_CMAKE_ARGS, e.g. VE_CMAKE_ARGS="-DVE_AVIF_USE_SYSTEM=ON" to use the machine's libavif
 # (Debian/Ubuntu: libavif-dev) instead of building libgav1 + libavif, which needs chromium.googlesource.com, or
@@ -15,8 +17,12 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="${1:-$ROOT/build/desktop-engine}"
+EXTRA_ARGS=""
+if [[ "$(uname -s)" == "Darwin" ]]; then
+  EXTRA_ARGS="-DVE_WITH_AVIF=OFF -DVE_WITH_FFMPEG=OFF"
+fi
 cmake -S "$ROOT/android/app/src/main/cpp" -B "$OUT" -G Ninja \
-  -DVAULTEXPLORER_DESKTOP=ON -DCMAKE_BUILD_TYPE=Release ${VE_CMAKE_ARGS:-}
+  -DVAULTEXPLORER_DESKTOP=ON -DCMAKE_BUILD_TYPE=Release ${EXTRA_ARGS} ${VE_CMAKE_ARGS:-}
 cmake --build "$OUT" --target vaultexplorer ve_smoke_test
 echo
 if [[ "$(uname -s)" == "Linux" ]]; then
@@ -28,5 +34,9 @@ if [[ "$(uname -s)" == "Linux" ]]; then
     echo "                 then run this script again."
   fi
 fi
-echo "engine library : $OUT/libvaultexplorer_engine.so"
+if [[ "$(uname -s)" == "Darwin" ]]; then
+  echo "engine library : $OUT/libvaultexplorer_engine.dylib"
+else
+  echo "engine library : $OUT/libvaultexplorer_engine.so"
+fi
 echo "smoke test     : $OUT/ve_smoke_test fat exfat ntfs ext4"

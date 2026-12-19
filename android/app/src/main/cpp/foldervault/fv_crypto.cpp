@@ -22,6 +22,9 @@
 #include <sys/random.h>
 #include <unistd.h>
 #endif
+#if defined(__APPLE__)
+#include <cstdlib>   // arc4random_buf
+#endif
 #if defined(_WIN32)
 #include <windows.h>
 #include <bcrypt.h>
