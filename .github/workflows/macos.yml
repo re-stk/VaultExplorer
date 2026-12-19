@@ -54,5 +54,9 @@ jobs:
         with:
           name: VaultExplorer-macos-arm64
           path: VaultExplorer-macos-arm64.zip
+          # The app is already zipped with ditto (to preserve the .app bundle's
+          # symlinks and permissions); upload that zip as-is instead of wrapping
+          # it in a second artifact zip.
+          archive: false
           if-no-files-found: error
           retention-days: 30
