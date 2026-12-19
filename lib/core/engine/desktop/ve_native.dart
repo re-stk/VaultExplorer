@@ -916,8 +916,8 @@ class VeNative {
       final DynamicLibrary lib;
       try {
         lib = DynamicLibrary.open(path);
-      } on Object {
-        problems.add('$path: not found / not loadable');
+      } on Object catch (e) {
+        problems.add('$path: $e');
         continue;
       }
       // Check the ABI version BEFORE binding anything. A stale library (built from older sources)
