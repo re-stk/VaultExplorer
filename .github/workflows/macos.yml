@@ -5,10 +5,6 @@ name: macOS (arm64)
 # the .app bundle in its "Copy Engine Library" build phase.
 on:
   workflow_dispatch:
-  push:
-    branches: [macos-desktop]
-  pull_request:
-    branches: [main]
 
 jobs:
   macos:
