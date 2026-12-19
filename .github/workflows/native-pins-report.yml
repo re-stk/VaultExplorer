@@ -17,7 +17,7 @@ permissions:
 jobs:
   report:
     name: Newer upstream tags for pinned native sources
-    runs-on: blacksmith-4vcpu-ubuntu-2604
+    runs-on: blacksmith-2vcpu-ubuntu-2604
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
