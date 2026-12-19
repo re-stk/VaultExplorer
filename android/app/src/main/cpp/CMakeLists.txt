@@ -2,6 +2,12 @@ cmake_minimum_required(VERSION 3.18.0)
 
 project("vaultexplorer")
 
+if(APPLE AND NOT CMAKE_OSX_DEPLOYMENT_TARGET)
+    # Match the Flutter macOS app's MACOSX_DEPLOYMENT_TARGET (12.0) so the engine dylib
+    # loads on the same macOS versions as the app, not only on the build machine's OS.
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Minimum macOS version" FORCE)
+endif()
+
 # Desktop mode (Linux / Windows): build the engine as a plain shared library with a
 # C ABI (ffi/ve_engine.h) for dart:ffi, instead of the Android JNI library. The
 # engine core is shared; only the platform glue differs:
